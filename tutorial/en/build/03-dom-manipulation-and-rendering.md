@@ -1269,4 +1269,4 @@ git commit -m "Step 03: render menu and cart into the DOM, styles with custom pr
 - [The DOM tree and rendering strategies](../concepts/dom-tree-and-rendering-strategies.md)
 - [CSS custom properties](../concepts/css-custom-properties.md)
 
-Next: Step 04 – events and delegation.
+Next: [Step 04 – events and delegation](04-events-and-delegation.md).

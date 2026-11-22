@@ -28,8 +28,24 @@
       </section>
 
       <aside class="cart" aria-labelledby="cart-heading">
-        <h2 id="cart-heading">Your order</h2>
-        <div id="cart" aria-live="polite"></div>
+        <h2 id="cart-heading" tabindex="-1">Your order</h2>
+        <p class="notice" id="notice" role="status"></p>
+        <div id="cart"></div>
+        <form class="discount-form" id="discount-form">
+          <label class="discount-form__label" for="discount-code">Discount code</label>
+          <div class="discount-form__row">
+            <input
+              class="discount-form__input"
+              id="discount-code"
+              name="code"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="e.g. STUDENT10"
+            />
+            <button class="button button--secondary" type="submit">Apply</button>
+          </div>
+        </form>
       </aside>
     </main>
 

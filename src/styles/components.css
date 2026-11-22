@@ -94,6 +94,54 @@
   cursor: not-allowed;
 }
 
+.button--secondary {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.button--secondary:hover {
+  background-color: var(--color-border);
+}
+
+/* Small square buttons for − and +. 2rem is a comfortable touch target. */
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-s);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+.icon-button:disabled {
+  color: var(--color-disabled);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+}
+
+/* Looks like a link, behaves like a button (it does not navigate). */
+.link-button {
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-brand);
+  font-size: var(--font-size-s);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 /* ---------- Cart badge in the header ---------- */
 
 .cart-count {
@@ -127,18 +175,30 @@
   list-style: none;
 }
 
+/* Two rows: name and price on top, the quantity controls below. */
 .cart-line {
   display: grid;
-  grid-template-columns: 2.5rem 1fr auto;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-1) var(--space-2);
+  padding-block-end: var(--space-2);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.cart-line__price {
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-line__controls {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
   gap: var(--space-2);
 }
 
 .cart-line__quantity {
-  color: var(--color-text-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.cart-line__price {
+  min-width: 2ch;
+  text-align: center;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -153,6 +213,60 @@
 
 .cart__message--warning {
   color: var(--color-warning);
+}
+
+/* ---------- Notice (status messages) ---------- */
+
+.notice {
+  margin-block-end: var(--space-3);
+  font-size: var(--font-size-s);
+  color: var(--color-text-muted);
+}
+
+/*
+ * An empty status paragraph takes no space. We remove the margin instead of
+ * using display: none – a live region that is hidden with display: none may
+ * not be announced by screen readers when text appears in it.
+ */
+.notice:empty {
+  margin: 0;
+}
+
+/* ---------- Discount form ---------- */
+
+.discount-form {
+  margin-block-start: var(--space-5);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.discount-form__label {
+  display: block;
+  margin-block-end: var(--space-1);
+  font-size: var(--font-size-s);
+  font-weight: 600;
+}
+
+.discount-form__row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.discount-form__input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-s);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  text-transform: uppercase;
+}
+
+/* The upper-case transform would also apply to the placeholder; keep the hint readable. */
+.discount-form__input::placeholder {
+  text-transform: none;
+  color: var(--color-text-muted);
 }
 
 /* ---------- Receipt ---------- */

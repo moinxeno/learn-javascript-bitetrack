@@ -61,3 +61,20 @@ export function getRemainingStock(item, cart) {
 export function canAddToCart(item, cart, quantity = 1) {
   return quantity <= getRemainingStock(item, cart);
 }
+
+/**
+ * Returns the ids of all cart items whose whole stock is already in the cart.
+ * The cart view disables their "+" button.
+ *
+ * @param {Cart} cart
+ * @param {ReadonlyArray<Readonly<MenuItem>>} menu
+ * @returns {Array<string>}
+ */
+export function getMaxedOutItemIds(cart, menu) {
+  return cart.lines
+    .filter((line) => {
+      const item = findMenuItem(menu, line.itemId);
+      return item !== undefined && !canAddToCart(item, cart);
+    })
+    .map((line) => line.itemId);
+}

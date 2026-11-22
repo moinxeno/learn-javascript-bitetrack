@@ -34,9 +34,24 @@ describe('cartTemplate', () => {
   it('renders one list item per cart line with quantity, name and price', () => {
     const html = render(addItem(addItem(createCart(), 'burger-classic', 2), 'drink-cola'));
     assert.equal(html.match(/<li class="cart-line">/g)?.length, 2);
-    assert.ok(html.includes('2 ×'));
+    assert.ok(html.includes('<span class="cart-line__quantity">2</span>'));
     assert.ok(html.includes('Classic Smash Burger'));
     assert.ok(html.includes(`19,80${NBSP}€`)); // 2 × 990
+  });
+
+  it('gives every line −, + and Remove buttons for event delegation', () => {
+    const html = render(addItem(createCart(), 'drink-cola'));
+    for (const action of ['decrease', 'increase', 'remove']) {
+      assert.ok(html.includes(`data-action="${action}" data-item-id="drink-cola"`), action);
+      assert.ok(html.includes(`data-focus-key="${action}:drink-cola"`), action);
+    }
+  });
+
+  it('disables the + button only for maxed-out items', () => {
+    const cart = addItem(addItem(createCart(), 'dessert-brownie', 12), 'drink-cola');
+    const html = cartTemplate(calculateTotals(cart, MENU), null, ['dessert-brownie']);
+    assert.match(html, /data-focus-key="increase:dessert-brownie"[^>]*disabled>/);
+    assert.doesNotMatch(html, /data-focus-key="increase:drink-cola"[^>]*disabled>/);
   });
 
   it('shows discounts as negative amounts and the total', () => {

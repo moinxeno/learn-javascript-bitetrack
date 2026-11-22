@@ -10,6 +10,7 @@ import {
   canAddToCart,
   findMenuItem,
   getAvailableItems,
+  getMaxedOutItemIds,
   getRemainingStock,
   isInStock,
 } from '../src/domain/inventory.js';
@@ -67,5 +68,17 @@ describe('getRemainingStock and canAddToCart', () => {
 
   it('never allows a sold-out item', () => {
     assert.equal(canAddToCart(mustFind('side-sweet-potato'), createCart()), false);
+  });
+});
+
+describe('getMaxedOutItemIds', () => {
+  it('lists the cart items whose whole stock is in the cart', () => {
+    let cart = addItem(createCart(), 'dessert-brownie', 12); // all 12 brownies
+    cart = addItem(cart, 'drink-cola', 2); // 48 in stock
+    assert.deepEqual(getMaxedOutItemIds(cart, MENU), ['dessert-brownie']);
+  });
+
+  it('returns an empty list for an empty cart', () => {
+    assert.deepEqual(getMaxedOutItemIds(createCart(), MENU), []);
   });
 });

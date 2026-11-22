@@ -36,26 +36,52 @@ function discountMessageTemplate(status, code) {
 }
 
 /**
+ * One cart line with its quantity controls.
+ *
+ * The buttons carry everything the click handler needs:
+ * - `data-action`    what to do ("decrease", "increase", "remove"),
+ * - `data-item-id`   which item,
+ * - `data-focus-key` a stable name, so the focus can be restored after re-rendering.
+ * No button has its own listener: one delegated listener on #cart handles them all.
+ *
+ * @param {import('../domain/pricing.js').PricedLine} line
+ * @param {boolean} isMaxedOut  `true` disables the "+" button.
+ * @returns {string}
+ */
+function cartLineTemplate(line, isMaxedOut) {
+  const id = escapeHtml(line.itemId);
+  const name = escapeHtml(line.name);
+  return `
+        <li class="cart-line">
+          <span class="cart-line__name">${name}</span>
+          <span class="cart-line__price">${formatCents(line.lineTotalCents)}</span>
+          <div class="cart-line__controls" role="group" aria-label="Quantity of ${name}">
+            <button type="button" class="icon-button" data-action="decrease" data-item-id="${id}"
+              data-focus-key="decrease:${id}" aria-label="One ${name} less">−</button>
+            <span class="cart-line__quantity">${line.quantity}</span>
+            <button type="button" class="icon-button" data-action="increase" data-item-id="${id}"
+              data-focus-key="increase:${id}" aria-label="One ${name} more"${isMaxedOut ? ' disabled' : ''}>+</button>
+            <button type="button" class="link-button" data-action="remove" data-item-id="${id}"
+              data-focus-key="remove:${id}">Remove<span class="visually-hidden"> ${name}</span></button>
+          </div>
+        </li>`;
+}
+
+/**
  * Builds the complete cart HTML.
  *
  * @param {Totals} totals
- * @param {string | null} discountCode  The code stored on the cart.
+ * @param {string | null} discountCode           The code stored on the cart.
+ * @param {ReadonlyArray<string>} [maxedOutItemIds=[]]  Items whose "+" button is disabled.
  * @returns {string}
  */
-export function cartTemplate(totals, discountCode) {
+export function cartTemplate(totals, discountCode, maxedOutItemIds = []) {
   if (totals.lines.length === 0) {
     return '<p class="cart__empty">Your order is empty. Pick something tasty from the menu.</p>';
   }
 
   const lines = totals.lines
-    .map(
-      (line) => `
-        <li class="cart-line">
-          <span class="cart-line__quantity">${line.quantity} ×</span>
-          <span class="cart-line__name">${escapeHtml(line.name)}</span>
-          <span class="cart-line__price">${formatCents(line.lineTotalCents)}</span>
-        </li>`,
-    )
+    .map((line) => cartLineTemplate(line, maxedOutItemIds.includes(line.itemId)))
     .join('');
 
   const discounts = totals.discounts
@@ -102,10 +128,11 @@ export function cartTemplate(totals, discountCode) {
  * @param {HTMLElement} container
  * @param {Totals} totals
  * @param {string | null} discountCode
+ * @param {ReadonlyArray<string>} [maxedOutItemIds=[]]
  * @returns {void}
  */
-export function renderCart(container, totals, discountCode) {
-  container.innerHTML = cartTemplate(totals, discountCode);
+export function renderCart(container, totals, discountCode, maxedOutItemIds = []) {
+  container.innerHTML = cartTemplate(totals, discountCode, maxedOutItemIds);
 }
 
 /**

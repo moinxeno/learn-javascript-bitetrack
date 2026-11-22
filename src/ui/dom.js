@@ -4,6 +4,7 @@
  * Two ways to build HTML live side by side in BiteTrack:
  * - `el()` creates real DOM nodes with document.createElement (used by the menu),
  * - `escapeHtml()` makes text safe for HTML strings in template literals (used by the cart).
+ * `renderKeepingFocus()` (Step 04) keeps the keyboard focus in place across re-renders.
  *
  * `escapeHtml` does not touch the DOM, so it also runs (and is tested) in Node.
  */
@@ -69,4 +70,37 @@ const HTML_ESCAPES = Object.freeze({
  */
 export function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => HTML_ESCAPES[character]);
+}
+
+/**
+ * Re-renders `container` and puts the keyboard focus back where it was.
+ *
+ * Replacing the content of a container destroys the element that had the
+ * focus, and the focus falls back to <body>. A keyboard user who pressed
+ * "+" would have to tab all the way back. To prevent that, focusable
+ * elements carry a `data-focus-key` attribute; after rendering we focus
+ * the new element with the same key. If it no longer exists (the line was
+ * removed), we focus `fallback` instead.
+ *
+ * @param {HTMLElement} container
+ * @param {() => void} render       Replaces the content of `container`.
+ * @param {HTMLElement} fallback    Must be focusable (e.g. tabindex="-1").
+ * @returns {void}
+ */
+export function renderKeepingFocus(container, render, fallback) {
+  const active = document.activeElement;
+  const focusKey =
+    active instanceof HTMLElement && container.contains(active) ? active.dataset.focusKey : undefined;
+
+  render();
+
+  if (focusKey === undefined) {
+    return;
+  }
+  const replacement = container.querySelector(`[data-focus-key="${CSS.escape(focusKey)}"]`);
+  if (replacement instanceof HTMLElement && !replacement.matches(':disabled')) {
+    replacement.focus();
+  } else {
+    fallback.focus();
+  }
 }
