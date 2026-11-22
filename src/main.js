@@ -5,31 +5,29 @@
  * Module scripts run after the HTML has been parsed, so the containers
  * below already exist when this code runs.
  *
- * Step 04 makes BiteTrack interactive:
- * - ONE delegated click listener on the menu handles all "Add" buttons,
- * - ONE delegated click listener on the cart handles all −, + and Remove buttons,
- * - a submit listener on the discount form applies codes.
+ * Step 05 separates "what happened" from "what the screen shows":
  *
- * Watch the pattern in every handler: change `cart`, then call `showCart()`.
- * Forget the second part and the screen shows an outdated cart.
- * Step 05 replaces this manual bookkeeping with a store.
+ *   click ──► action ──► store.setState ──► subscribers ──► DOM
+ *
+ * - Event listeners only call actions (src/store/actions.js).
+ * - Actions only change the state in the store.
+ * - Subscribers only render, and only the part of the state they care about.
+ *
+ * No handler calls a render function anymore, so no handler can forget it.
  */
 import { CATEGORIES, MENU, TAX_RATES } from './data/menu.js';
-import {
-  addItem,
-  createCart,
-  getQuantity,
-  removeItem,
-  setDiscountCode,
-  setQuantity,
-} from './domain/cart.js';
-import { canAddToCart, findMenuItem, getAvailableItems, getMaxedOutItemIds } from './domain/inventory.js';
+import { countItems } from './domain/cart.js';
+import { getAvailableItems, getMaxedOutItemIds } from './domain/inventory.js';
 import { formatCents } from './domain/money.js';
 import { calculateTotals } from './domain/pricing.js';
+import { createActions, createInitialState } from './store/actions.js';
+import { createStore } from './store/createStore.js';
 import { renderCart, renderCartCount } from './ui/cartView.js';
 import { delegate } from './ui/delegate.js';
 import { renderKeepingFocus } from './ui/dom.js';
 import { renderMenu } from './ui/menuView.js';
+
+/** @typedef {import('./domain/cart.js').Cart} Cart */
 
 /**
  * Finds an element by CSS selector and fails loudly if it is missing,
@@ -56,27 +54,18 @@ if (!(discountForm instanceof HTMLFormElement)) {
   throw new Error('BiteTrack: #discount-form must be a <form>');
 }
 
-/** The current cart. Every handler below replaces it with a new cart. */
-let cart = createCart();
+// --- State ------------------------------------------------------------------
+
+const store = createStore(createInitialState());
+const actions = createActions(store, MENU);
+
+// --- Render functions: state in, DOM out ------------------------------------
 
 /**
- * Shows a short status message. The element has role="status",
- * so screen readers announce the text without moving the focus.
- *
- * @param {string} message
+ * @param {Cart} cart
  * @returns {void}
  */
-function showNotice(message) {
-  noticeElement.textContent = message;
-}
-
-/**
- * Renders the current cart into both places that show it:
- * the receipt (keeping the keyboard focus) and the header badge.
- *
- * @returns {void}
- */
-function showCart() {
+function renderReceipt(cart) {
   const totals = calculateTotals(cart, MENU);
   const maxedOutItemIds = getMaxedOutItemIds(cart, MENU);
   renderKeepingFocus(
@@ -84,75 +73,81 @@ function showCart() {
     () => renderCart(cartContainer, totals, cart.discountCode, maxedOutItemIds),
     cartHeading,
   );
-  renderCartCount(cartCountElement, totals.itemCount);
 }
 
 /**
- * Adds one unit of an item if the stock allows it.
- *
- * @param {string} itemId
+ * @param {Cart} cart
  * @returns {void}
  */
-function addOne(itemId) {
-  const item = findMenuItem(MENU, itemId);
-  if (item === undefined) {
-    return;
-  }
-  if (!canAddToCart(item, cart)) {
-    showNotice(`Sorry, only ${item.stock} × ${item.name} available.`);
-    return;
-  }
-  cart = addItem(cart, itemId);
-  showNotice(`${item.name} added. ${getQuantity(cart, itemId)} in your order.`);
-  showCart();
+function renderBadge(cart) {
+  renderCartCount(cartCountElement, countItems(cart));
 }
 
-// --- Menu: one listener for all "Add" buttons -------------------------------
+/**
+ * @param {string} notice
+ * @returns {void}
+ */
+function renderNotice(notice) {
+  noticeElement.textContent = notice;
+}
+
+// --- Subscribers: each one watches its own slice of the state ---------------
+
+store.subscribe((state, previousState) => {
+  if (state.cart !== previousState.cart) {
+    renderReceipt(state.cart);
+  }
+});
+
+store.subscribe((state, previousState) => {
+  if (state.cart !== previousState.cart) {
+    renderBadge(state.cart);
+  }
+});
+
+store.subscribe((state, previousState) => {
+  if (state.notice !== previousState.notice) {
+    renderNotice(state.notice);
+  }
+});
+
+// --- Events: translate DOM events into actions ------------------------------
 
 delegate(menuContainer, 'click', 'button[data-action="add"]', (_event, button) => {
   const { itemId } = button.dataset;
   if (itemId !== undefined) {
-    addOne(itemId);
+    actions.addOne(itemId);
   }
 });
-
-// --- Cart: one listener for all −, + and Remove buttons ---------------------
 
 delegate(cartContainer, 'click', 'button[data-action]', (_event, button) => {
   const { action, itemId } = button.dataset;
   if (itemId === undefined) {
     return;
   }
-  const name = findMenuItem(MENU, itemId)?.name ?? itemId;
-
   if (action === 'increase') {
-    addOne(itemId);
+    actions.addOne(itemId);
   } else if (action === 'decrease') {
-    cart = setQuantity(cart, itemId, getQuantity(cart, itemId) - 1);
-    showNotice(`One ${name} removed.`);
-    showCart();
+    actions.removeOne(itemId);
   } else if (action === 'remove') {
-    cart = removeItem(cart, itemId);
-    showNotice(`${name} removed from your order.`);
-    showCart();
+    actions.removeLine(itemId);
   }
 });
-
-// --- Discount form: a direct listener, because there is only one form ------
 
 discountForm.addEventListener('submit', (event) => {
   // Without this, the browser would send the form and reload the page.
   event.preventDefault();
-  const code = String(new FormData(discountForm).get('code') ?? '');
-  cart = setDiscountCode(cart, code);
-  showNotice(cart.discountCode === null ? 'Discount code removed.' : '');
-  showCart();
+  actions.applyDiscountCode(String(new FormData(discountForm).get('code') ?? ''));
 });
 
 // --- Initial render ---------------------------------------------------------
+// Subscribers only run on CHANGES, so the first render is done by hand.
 
 renderMenu(menuContainer, MENU, CATEGORIES);
-showCart();
+const initialState = store.getState();
+renderReceipt(initialState.cart);
+renderBadge(initialState.cart);
+renderNotice(initialState.notice);
 
 console.info(`BiteTrack: ${MENU.length} menu items in ${CATEGORIES.length} categories rendered.`);
 
@@ -163,7 +158,8 @@ console.info(`BiteTrack: ${MENU.length} menu items in ${CATEGORIES.length} categ
  * on the global object so you can experiment in the console.
  * Object.assign is used because plain `window.bitetrack = ...` would be
  * flagged by the editor's type checker (window has no such property).
- * `getCart` is a function, so it always returns the CURRENT cart.
+ * Calling the actions from the console updates the screen, because the
+ * subscribers do the rendering – try it!
  */
 Object.assign(globalThis, {
   bitetrack: Object.freeze({
@@ -173,8 +169,10 @@ Object.assign(globalThis, {
     formatCents,
     getAvailableItems,
     calculateTotals,
-    getCart: () => cart,
+    getState: store.getState,
+    subscribe: store.subscribe,
+    actions,
   }),
 });
 
-console.info('Try it: click some "Add" buttons, then run bitetrack.getCart()');
+console.info("Try it: bitetrack.subscribe(console.log); bitetrack.actions.addOne('burger-classic')");

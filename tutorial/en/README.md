@@ -35,8 +35,8 @@ npm ci
 | 02 | [Functional cart engine](build/02-functional-cart-engine.md) | [Array methods: filter, find and reduce](concepts/array-methods-filter-find-reduce.md) · [Immutability and pure functions](concepts/immutability-and-pure-functions.md) · [Testing with the Node test runner](concepts/testing-with-node-test-runner.md) |
 | 03 | [DOM manipulation and rendering](build/03-dom-manipulation-and-rendering.md) | [The DOM tree and rendering strategies](concepts/dom-tree-and-rendering-strategies.md) · [CSS custom properties](concepts/css-custom-properties.md) |
 | 04 | [Events and delegation](build/04-events-and-delegation.md) | [Why event delegation?](concepts/event-bubbling-and-delegation.md) |
-| 05 | Custom state store *(coming next)* | Closures and private state · The observer pattern (pub/sub) |
-| 06 | Async checkout and storage | The JavaScript event loop and promises · `async`/`await` and error handling · Web Storage and serialization |
+| 05 | [Custom state store](build/05-custom-state-store.md) | [Closures and private state](concepts/closures-and-private-state.md) · [The observer pattern (pub/sub)](concepts/observer-pattern-pub-sub.md) |
+| 06 | Async checkout and storage *(coming next)* | The JavaScript event loop and promises · `async`/`await` and error handling · Web Storage and serialization |
 | – | – | Architecture overview |
 
 ## The ground rule: no magic

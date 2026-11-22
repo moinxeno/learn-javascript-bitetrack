@@ -1354,4 +1354,4 @@ git commit -m "Step 04: interactive menu and cart with event delegation"
 - [Why event delegation? – event bubbling explained](../concepts/event-bubbling-and-delegation.md)
 - [The DOM tree and rendering strategies](../concepts/dom-tree-and-rendering-strategies.md) (re-rendering and focus)
 
-Next: Step 05 – a custom state store.
+Next: [Step 05 – a custom state store](05-custom-state-store.md).
