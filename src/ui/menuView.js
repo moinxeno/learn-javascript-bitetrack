@@ -31,9 +31,10 @@ const TAG_LABELS = Object.freeze({
 /**
  * Creates the card for one menu item.
  *
- * The add button carries `data-action` and `data-item-id`. Nothing listens
- * to it yet: Step 04 adds ONE listener on the whole menu (event delegation)
- * that reads these attributes.
+ * The add button carries `data-action` and `data-item-id`. No listener is
+ * attached here: ONE listener on the whole menu (event delegation, Step 04)
+ * reads these attributes. `data-focus-key` (Step 06) lets the focus survive
+ * a re-render of the menu when the stock changes.
  *
  * @param {Readonly<MenuItem>} item
  * @returns {HTMLLIElement}
@@ -48,7 +49,13 @@ export function createMenuCard(item) {
   );
 
   const button = available
-    ? el('button', { type: 'button', class: 'button', 'data-action': 'add', 'data-item-id': item.id }, [
+    ? el('button', {
+        type: 'button',
+        class: 'button',
+        'data-action': 'add',
+        'data-item-id': item.id,
+        'data-focus-key': `add:${item.id}`,
+      }, [
         'Add',
         el('span', { class: 'visually-hidden' }, [` ${item.name}`]),
       ])

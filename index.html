@@ -23,7 +23,7 @@
 
     <main class="layout">
       <section class="menu" aria-labelledby="menu-heading">
-        <h2 id="menu-heading">Menu</h2>
+        <h2 id="menu-heading" tabindex="-1">Menu</h2>
         <div id="menu"></div>
       </section>
 
@@ -46,7 +46,16 @@
             <button class="button button--secondary" type="submit">Apply</button>
           </div>
         </form>
+        <div class="checkout" id="checkout"></div>
       </aside>
+
+      <section class="history" aria-labelledby="history-heading">
+        <div class="history__header">
+          <h2 id="history-heading">Order history</h2>
+          <button class="link-button" id="start-new-day" type="button">Start a new day</button>
+        </div>
+        <div id="history"></div>
+      </section>
     </main>
 
     <footer class="site-footer">

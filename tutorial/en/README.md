@@ -36,8 +36,8 @@ npm ci
 | 03 | [DOM manipulation and rendering](build/03-dom-manipulation-and-rendering.md) | [The DOM tree and rendering strategies](concepts/dom-tree-and-rendering-strategies.md) · [CSS custom properties](concepts/css-custom-properties.md) |
 | 04 | [Events and delegation](build/04-events-and-delegation.md) | [Why event delegation?](concepts/event-bubbling-and-delegation.md) |
 | 05 | [Custom state store](build/05-custom-state-store.md) | [Closures and private state](concepts/closures-and-private-state.md) · [The observer pattern (pub/sub)](concepts/observer-pattern-pub-sub.md) |
-| 06 | Async checkout and storage *(coming next)* | The JavaScript event loop and promises · `async`/`await` and error handling · Web Storage and serialization |
-| – | – | Architecture overview |
+| 06 | [Async checkout and storage](build/06-async-checkout-and-storage.md) | [The JavaScript event loop and promises](concepts/event-loop-and-promises.md) · [`async`/`await` and error handling](concepts/async-await-and-error-handling.md) · [Web Storage and serialization](concepts/web-storage-and-serialization.md) |
+| – | – | Architecture overview *(coming with `main`)* |
 
 ## The ground rule: no magic
 

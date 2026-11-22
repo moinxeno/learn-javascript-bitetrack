@@ -69,6 +69,26 @@
   margin-block-end: var(--space-3);
 }
 
+/* The order history spans both columns, below menu and cart. */
+.history {
+  grid-column: 1 / -1;
+}
+
+.history__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.history__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min-width), 1fr));
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
 .site-footer {
   padding: var(--space-5);
   text-align: center;

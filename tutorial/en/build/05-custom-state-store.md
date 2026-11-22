@@ -805,5 +805,5 @@ git commit -m "Step 05: observable store, actions and subscribers"
 - [Closures and private state](../concepts/closures-and-private-state.md)
 - [The observer pattern (pub/sub)](../concepts/observer-pattern-pub-sub.md)
 
-Next: Step 06 – async checkout and local storage. The store will make persistence almost trivial:
+Next: [Step 06 – async checkout and local storage](06-async-checkout-and-storage.md). The store will make persistence almost trivial:
 one more subscriber that saves the state.
