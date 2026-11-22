@@ -3,13 +3,44 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="BiteTrack – point of sale and inventory for a food truck." />
+    <meta name="color-scheme" content="light dark" />
     <title>BiteTrack</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
   </head>
   <body>
-    <main>
-      <h1>BiteTrack</h1>
-      <p>Open the developer tools console (F12) to inspect the menu data.</p>
+    <header class="site-header">
+      <div class="site-header__brand">
+        <img class="site-header__logo" src="/favicon.svg" alt="" width="40" height="40" />
+        <div>
+          <h1 class="site-header__title">BiteTrack</h1>
+          <p class="site-header__tagline">Food truck point of sale</p>
+        </div>
+      </div>
+      <p class="cart-count" id="cart-count">0 items</p>
+    </header>
+
+    <main class="layout">
+      <section class="menu" aria-labelledby="menu-heading">
+        <h2 id="menu-heading">Menu</h2>
+        <div id="menu"></div>
+      </section>
+
+      <aside class="cart" aria-labelledby="cart-heading">
+        <h2 id="cart-heading">Your order</h2>
+        <div id="cart" aria-live="polite"></div>
+      </aside>
     </main>
+
+    <footer class="site-footer">
+      <p>All prices include VAT. Food is taxed at 7 %, drinks at 19 %.</p>
+    </footer>
+
+    <noscript>
+      <p class="noscript">BiteTrack needs JavaScript to show the menu.</p>
+    </noscript>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

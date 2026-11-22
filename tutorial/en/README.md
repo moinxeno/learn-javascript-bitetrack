@@ -33,8 +33,8 @@ npm ci
 |---|---|---|
 | 01 | [Manual setup and primitives](build/01-manual-setup-and-primitives.md) | [Dev containers and editor setup](concepts/dev-containers-and-editor-setup.md) · [What does `type: module` do?](concepts/package-json-and-type-module.md) · [ES modules](concepts/es-modules-import-export.md) · [What Vite does under the hood](concepts/what-vite-does-under-the-hood.md) · [Primitives vs. references](concepts/primitives-vs-references.md) · [Money as integer cents](concepts/money-as-integer-cents.md) · [JSDoc as type documentation](concepts/jsdoc-as-type-documentation.md) |
 | 02 | [Functional cart engine](build/02-functional-cart-engine.md) | [Array methods: filter, find and reduce](concepts/array-methods-filter-find-reduce.md) · [Immutability and pure functions](concepts/immutability-and-pure-functions.md) · [Testing with the Node test runner](concepts/testing-with-node-test-runner.md) |
-| 03 | DOM manipulation and rendering *(coming next)* | The DOM tree and rendering strategies · CSS custom properties |
-| 04 | Events and delegation | Why event delegation? |
+| 03 | [DOM manipulation and rendering](build/03-dom-manipulation-and-rendering.md) | [The DOM tree and rendering strategies](concepts/dom-tree-and-rendering-strategies.md) · [CSS custom properties](concepts/css-custom-properties.md) |
+| 04 | Events and delegation *(coming next)* | Why event delegation? |
 | 05 | Custom state store | Closures and private state · The observer pattern (pub/sub) |
 | 06 | Async checkout and storage | The JavaScript event loop and promises · `async`/`await` and error handling · Web Storage and serialization |
 | – | – | Architecture overview |

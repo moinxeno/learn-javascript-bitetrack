@@ -1614,4 +1614,4 @@ git commit -m "Step 02: functional cart engine with discounts, VAT and tests"
 - [Immutability and pure functions](../concepts/immutability-and-pure-functions.md)
 - [Testing with the Node test runner](../concepts/testing-with-node-test-runner.md)
 
-Next: Step 03 – rendering the menu into the DOM.
+Next: [Step 03 – rendering the menu into the DOM](03-dom-manipulation-and-rendering.md).

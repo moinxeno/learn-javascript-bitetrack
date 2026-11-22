@@ -1,0 +1,72 @@
+/*
+ * Design tokens: every colour, size and distance BiteTrack uses, in one place.
+ *
+ * Custom properties (--name) are inherited like `color`: defined on :root,
+ * they are available to every element. The rest of the CSS only ever
+ * reads them with var(--name), so changing a token here restyles the app.
+ */
+:root {
+  /* Colours – light theme */
+  --color-bg: #fffaf2;
+  --color-surface: #ffffff;
+  --color-surface-muted: #fbf1e4;
+  --color-text: #2b2118;
+  --color-text-muted: #6b5d50;
+  --color-border: #ead9c6;
+  --color-brand: #c2410c;
+  --color-brand-hover: #9a3412;
+  --color-on-brand: #ffffff;
+  --color-accent: #f2b705;
+  --color-success: #237032;
+  --color-warning: #a14a00;
+  --color-disabled: #8a8178;
+
+  /* Typography */
+  --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-size-s: 0.875rem;
+  --font-size-m: 1rem;
+  --font-size-l: 1.25rem;
+  --font-size-xl: 1.75rem;
+  --line-height: 1.5;
+
+  /* Spacing scale (multiples of 0.25rem = 4px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Shapes */
+  --radius-s: 0.375rem;
+  --radius-m: 0.75rem;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgb(43 33 24 / 0.08), 0 4px 12px rgb(43 33 24 / 0.06);
+
+  /* Layout */
+  --cart-width: 22rem;
+  --card-min-width: 15rem;
+}
+
+/*
+ * Dark theme: we only redefine the colour tokens.
+ * Not a single component rule has to change.
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #1c1713;
+    --color-surface: #27201a;
+    --color-surface-muted: #2f2720;
+    --color-text: #f5ede4;
+    --color-text-muted: #b8a999;
+    --color-border: #3d332a;
+    --color-brand: #ff8a50;
+    --color-brand-hover: #ffa478;
+    --color-on-brand: #1c1713;
+    --color-accent: #ffd43b;
+    --color-success: #69db7c;
+    --color-warning: #ffa94d;
+    --color-disabled: #7d7268;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  }
+}

@@ -1,0 +1,12 @@
+/*
+ * Entry stylesheet, linked from index.html.
+ *
+ * The order matters: later files may use the custom properties from
+ * tokens.css and override general rules from base.css.
+ * During development the browser loads each @import separately;
+ * `npm run build` inlines them into one minified file.
+ */
+@import url('./tokens.css');
+@import url('./base.css');
+@import url('./layout.css');
+@import url('./components.css');

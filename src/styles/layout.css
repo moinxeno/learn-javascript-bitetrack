@@ -1,0 +1,77 @@
+/*
+ * Page layout: header, the two-column main area, footer.
+ *
+ * Mobile first: the default is one column. From 56rem upwards the cart
+ * moves into a fixed-width column on the right.
+ */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--color-surface);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.site-header__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.site-header__title {
+  font-size: var(--font-size-l);
+  line-height: 1.2;
+}
+
+.site-header__tagline {
+  font-size: var(--font-size-s);
+  color: var(--color-text-muted);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-5);
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
+/* Custom properties cannot be used inside a media query condition, so 56rem is written out. */
+@media (min-width: 56rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) var(--cart-width);
+    align-items: start;
+  }
+
+  .cart {
+    position: sticky;
+    top: var(--space-5);
+  }
+}
+
+/* As many cards per row as fit, each at least --card-min-width wide. */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min-width), 1fr));
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.menu-category + .menu-category {
+  margin-block-start: var(--space-6);
+}
+
+.menu-category__title {
+  margin-block-end: var(--space-3);
+}
+
+.site-footer {
+  padding: var(--space-5);
+  text-align: center;
+  font-size: var(--font-size-s);
+  color: var(--color-text-muted);
+}
