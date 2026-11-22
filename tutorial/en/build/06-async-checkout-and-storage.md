@@ -2714,3 +2714,4 @@ git commit -m "Step 06: async checkout with mock payments, order history and loc
 - [The JavaScript event loop and promises](../concepts/event-loop-and-promises.md)
 - [async/await and error handling](../concepts/async-await-and-error-handling.md)
 - [Web Storage and serialization](../concepts/web-storage-and-serialization.md)
+- [Architecture overview](../concepts/architecture-overview.md) – the finished picture
