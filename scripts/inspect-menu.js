@@ -8,7 +8,10 @@
  * which tells Node to treat this .js file as an ES module.
  */
 import { CATEGORIES, MENU } from '../src/data/menu.js';
+import { addItem, createCart, setDiscountCode } from '../src/domain/cart.js';
+import { isInStock } from '../src/domain/inventory.js';
 import { formatCents } from '../src/domain/money.js';
+import { calculateTotals } from '../src/domain/pricing.js';
 
 console.log('=== 1. The menu as a table ===');
 
@@ -59,13 +62,36 @@ console.log('price is still:', formatCents(burger.priceCents));
 
 console.log('\n=== 5. A first look at the inventory ===');
 
-let soldOut = 0;
-let unitsInTruck = 0;
-for (const item of MENU) {
-  unitsInTruck = unitsInTruck + item.stock;
-  if (item.stock === 0) {
-    soldOut = soldOut + 1;
-    console.log(`sold out: ${item.name}`);
-  }
+// Step 01 used a for…of loop with two counters here.
+// Step 02 asks the same questions with array methods: no counters, no mutation.
+const soldOutItems = MENU.filter((item) => !isInStock(item));
+const unitsInTruck = MENU.reduce((sum, item) => sum + item.stock, 0);
+
+for (const item of soldOutItems) {
+  console.log(`sold out: ${item.name}`);
 }
-console.log(`${MENU.length} items in ${CATEGORIES.length} categories, ${soldOut} sold out, ${unitsInTruck} units in the truck.`);
+console.log(
+  `${MENU.length} items in ${CATEGORIES.length} categories, ${soldOutItems.length} sold out, ${unitsInTruck} units in the truck.`,
+);
+
+console.log('\n=== 6. A sample order ===');
+
+let cart = createCart();
+cart = addItem(cart, 'burger-classic');
+cart = addItem(cart, 'side-fries');
+cart = addItem(cart, 'drink-cola');
+cart = setDiscountCode(cart, 'student10');
+
+const totals = calculateTotals(cart, MENU);
+for (const line of totals.lines) {
+  console.log(`${line.quantity} × ${line.name.padEnd(30)} ${formatCents(line.lineTotalCents).padStart(9)}`);
+}
+console.log(`${'Subtotal'.padEnd(34)} ${formatCents(totals.subtotalCents).padStart(9)}`);
+for (const discount of totals.discounts) {
+  console.log(`${discount.label.padEnd(34)} ${formatCents(-discount.amountCents).padStart(9)}`);
+}
+console.log(`${'TOTAL'.padEnd(34)} ${formatCents(totals.totalCents).padStart(9)}`);
+for (const vat of totals.vat) {
+  const label = `incl. ${Math.round(vat.rate * 100)} % VAT on ${formatCents(vat.grossCents)}`;
+  console.log(`${label.padEnd(34)} ${formatCents(vat.vatCents).padStart(9)}`);
+}

@@ -26,7 +26,8 @@ was written by hand and is explained in the tutorial.
 
 ```bash
 npm install
-npm run inspect:menu   # print the menu in the terminal
+npm test               # run the unit tests (Node's built-in test runner)
+npm run inspect:menu   # print the menu and a sample receipt in the terminal
 npm run dev            # start the dev server on http://localhost:5173
 npm run build          # production build in dist/
 npm run preview        # serve dist/ on http://localhost:4173

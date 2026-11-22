@@ -12,6 +12,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "test": "node --test",
+    "test:watch": "node --test --watch",
     "inspect:menu": "node scripts/inspect-menu.js"
   },
   "devDependencies": {

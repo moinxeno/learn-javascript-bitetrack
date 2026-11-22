@@ -846,4 +846,4 @@ git commit -m "Step 01: manual setup, menu data and money formatting"
 - [Money as integer cents](../concepts/money-as-integer-cents.md)
 - [JSDoc as type documentation](../concepts/jsdoc-as-type-documentation.md)
 
-Next: Step 02 – the functional cart engine.
+Next: [Step 02 – the functional cart engine](02-functional-cart-engine.md).
