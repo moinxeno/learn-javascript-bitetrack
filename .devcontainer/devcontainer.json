@@ -1,0 +1,25 @@
+{
+  "name": "BiteTrack",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:5-26-trixie",
+  "remoteUser": "node",
+  "mounts": [
+    "source=bitetrack-${devcontainerId}-node_modules,target=${containerWorkspaceFolder}/node_modules,type=volume"
+  ],
+  "forwardPorts": [5173, 4173],
+  "portsAttributes": {
+    "5173": { "label": "Vite dev server", "onAutoForward": "notify" },
+    "4173": { "label": "Vite preview", "onAutoForward": "notify" }
+  },
+  "postCreateCommand": "sudo chown node:node node_modules && if [ -f package-lock.json ]; then npm ci; fi",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "EditorConfig.EditorConfig",
+        "usernamehw.errorlens",
+        "DavidAnson.vscode-markdownlint",
+        "streetsidesoftware.code-spell-checker",
+        "bierner.markdown-mermaid"
+      ]
+    }
+  }
+}

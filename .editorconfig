@@ -1,0 +1,19 @@
+# EditorConfig: one small file that every major editor understands.
+# It makes sure everybody on the project saves files the same way.
+# https://editorconfig.org
+
+# Stop searching for further .editorconfig files in parent folders.
+root = true
+
+# Rules for every file in the repository.
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# In Markdown, two trailing spaces mean "line break", so keep them.
+[*.md]
+trim_trailing_whitespace = false

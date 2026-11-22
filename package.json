@@ -1,0 +1,20 @@
+{
+  "name": "bitetrack",
+  "version": "0.1.0",
+  "description": "A hand-built point-of-sale and inventory app for a food truck. Vanilla JavaScript, no frameworks.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "inspect:menu": "node scripts/inspect-menu.js"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8"
+  }
+}

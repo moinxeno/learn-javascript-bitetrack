@@ -1,0 +1,12 @@
+# Dependencies downloaded by npm. Recreate them with `npm install` or `npm ci`.
+node_modules/
+
+# Production build output. Recreate it with `npm run build`.
+dist/
+
+# Log files written by npm when something goes wrong.
+*.log
+
+# Operating system clutter.
+.DS_Store
+Thumbs.db
