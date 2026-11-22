@@ -72,7 +72,7 @@ bitetrack/
 │   ├── styles/                       Design tokens, base, layout, components
 │   └── ui/                           Views, templates, event delegation, focus handling
 ├── tests/                            One test file per module
-└── tutorial/en/                      The tutorial: build guides and concept pages
+└── tutorial/                         The tutorial: en/ (English) and de/ (German)
 ```
 
 Each layer only imports from the layers below it: `data` ← `domain` ← `store`/`ui` ← `main.js`.
@@ -93,6 +93,7 @@ The project grows in six steps. Each step is a Git branch that builds on the pre
 | `main` | The complete reference project (this branch) |
 
 Start here: **[tutorial/en/README.md](tutorial/en/README.md)**.
+Auf Deutsch: **[tutorial/de/README.md](tutorial/de/README.md)**.
 
 ## Browser support
 

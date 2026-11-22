@@ -14,7 +14,7 @@ The JavaScript engine can only do one thing at a time. Around it, the browser (o
 helpers that *can* wait: timers, network, user input. They are coordinated by the **event loop**:
 
 ```text
-┌──────────────── JavaScript engine ────────────────┐
+┌──────────────── JavaScript engine ─────────────────┐
 │  Call stack: the code that is running right now    │
 └───────────────────────────▲────────────────────────┘
                             │ 1. run until the stack is empty

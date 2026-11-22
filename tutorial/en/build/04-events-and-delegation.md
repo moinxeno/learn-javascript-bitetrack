@@ -543,7 +543,7 @@ export function renderCartCount(element, itemCount) {
 </html>
 ```
 
-Three changes in the `<aside>`:
+Four changes in the `<aside>`:
 
 | Change | Why |
 |---|---|
